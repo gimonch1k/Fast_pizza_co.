@@ -1,7 +1,9 @@
+import { useSelector } from "react-redux";
+
 export default function Username() {
-  return (
-    <div className="hidden text-sm font-semibold uppercase md:block">
-      Dmytro
-    </div>
-  );
+  const { username } = useSelector((store) => store.user);
+
+  if (!username) return;
+
+  return <div className="hidden text-sm font-semibold uppercase md:block">{username}</div>;
 }
